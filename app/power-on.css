@@ -1,0 +1,31 @@
+.powerOn{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;isolation:isolate;background:radial-gradient(ellipse 55% 65% at 50% 44%,#291a11,#100e0c 57%,#0a0a0a);color:#faf5ee;transition:clip-path .42s cubic-bezier(.75,0,.25,1);clip-path:inset(0);touch-action:none;animation:bootFallback 0s 6s forwards}
+.powerOn:before{content:'';position:absolute;inset:0;background-image:linear-gradient(#f5ac7211 1px,transparent 1px),linear-gradient(90deg,#f5ac7211 1px,transparent 1px);background-size:36px 36px;background-position:center;mask-image:radial-gradient(ellipse 60% 65%,black,transparent);z-index:-1}
+.bootTop{position:absolute;inset:0 var(--edge) auto;display:flex;align-items:center;height:var(--head);justify-content:space-between}
+.bootTop button{padding:14px 0;color:#d0c6bb}
+.bootTop button:hover{color:var(--accent)}
+.bootTop .supplySound{display:flex;align-items:center;gap:8px;margin-left:auto;margin-right:clamp(20px,3vw,50px)}
+.bootTop .supplySound svg{color:var(--accent);width:17px}
+.supplyLed{fill:#6d442d}
+.closed .supplyLed{fill:#ffd491;filter:drop-shadow(0 0 4px #ff7126)}
+.instrument{width:min(640px,94vw,82svh);position:relative;transition:transform .42s,opacity .35s}
+.instrument>svg{width:100%;font-family:'IBM Plex Mono',monospace;overflow:visible}
+.hotArc,.needle{filter:drop-shadow(0 0 5px #ff641b)}
+.hotArc{stroke:#ff8246;stroke-width:3}
+.meterValue{font-variant-numeric:tabular-nums;paint-order:stroke;stroke:#20150f;stroke-width:4px}
+.diagram{stroke:#766554;transition:stroke .28s}
+.closed .diagram{stroke:#f78a4e}
+.lever{transform-origin:198px 329px;transform:rotate(-32deg);transition:transform .11s}
+.closed .lever{transform:rotate(0)}
+.meterCaption{display:flex;justify-content:center;align-items:center;gap:11px;margin-top:clamp(12px,3vh,36px);color:#d3c5b7;letter-spacing:.21em}
+.meterCaption i{height:7px;width:7px;background:#7b5945;border-radius:50%}
+.closed .meterCaption i{background:#ff9d5b;box-shadow:0 0 13px #ff6824}
+.meterCaption span:last-child,.charged .meterCaption span:first-of-type{display:none}
+.charged .meterCaption span:last-child{display:inline}
+.bootName{position:absolute;bottom:5.5%;color:#b1a69c;letter-spacing:.21em}
+.powerOn.opening{clip-path:inset(0 0 100%)}
+.opening .instrument{opacity:0;transform:translateY(-20px) scale(.98)}
+.powerOn:not(.opening) ~ main .hero *{animation-play-state:paused!important}
+html:has(.powerOn ~ main[inert]){overflow:hidden}
+@keyframes bootFallback{to{visibility:hidden;pointer-events:none}}
+@media(max-width:700px){.bootTop svg{width:43px}.meterCaption,.bootName{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.powerOn{display:none}}
